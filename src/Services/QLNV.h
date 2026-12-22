@@ -12,8 +12,8 @@ enum class TieuChiSapXep
     TEN_GIAM,
     NGAYSINH_TANG,
     NGAYSINH_GIAM,
-    THAM_NIEN_GIAM,
-    THAM_NIEN_TANG,
+    // THAM_NIEN_GIAM,
+    // THAM_NIEN_TANG,
     LUONGFT_GIAM,
     LUONGFT_TANG,
     LUONGPT_GIAM,
@@ -870,12 +870,12 @@ void QLNV::SapXep(TieuChiSapXep t)
     case TieuChiSapXep::NGAYSINH_GIAM:
         l->sort(DateDecrease);
         break;
-    case TieuChiSapXep::THAM_NIEN_GIAM:
-        l->sort(NgayLamIncrease);
-        break; // ngày vào sớm = thâm niên cao
-    case TieuChiSapXep::THAM_NIEN_TANG:
-        l->sort(NgayLamDecrease);
-        break;
+    // case TieuChiSapXep::THAM_NIEN_GIAM:
+    //     l->sort(NgayLamIncrease);
+    //     break; // ngày vào sớm = thâm niên cao
+    // case TieuChiSapXep::THAM_NIEN_TANG:
+    //     l->sort(NgayLamDecrease);
+    //     break;
     case TieuChiSapXep::LUONGFT_TANG:
         current = this;
         loaiLoc = "FullTime";
