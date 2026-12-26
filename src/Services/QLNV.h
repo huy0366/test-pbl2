@@ -12,8 +12,6 @@ enum class TieuChiSapXep
     TEN_GIAM,
     NGAYSINH_TANG,
     NGAYSINH_GIAM,
-    // THAM_NIEN_GIAM,
-    // THAM_NIEN_TANG,
     LUONGFT_GIAM,
     LUONGFT_TANG,
     LUONGPT_GIAM,
@@ -35,10 +33,6 @@ private:
     int maTiepTheo;
 
     Date ngayHienTai;
-
-    // string fileLog; // "data/log.txt"
-    // string nguoiDangNhap;
-    // int quyenHan; // vd 0: xem, 1: sửa, 2: admin
 
     double lcb(Employee *) const;
     static bool MNVIncrease(Employee *x, Employee *y) { return x->get_mnv() < y->get_mnv(); }
@@ -116,16 +110,6 @@ public:
     List<Employee> *TimTheoPhongBan(const string &);
     List<Employee> *TimTheoChucVu(const string &);
 
-    int get_age();
-    // double TinhLuong(const string &);
-    // double TongQuyLuong();
-    // double TongQuyLuongPhongBan(const string &);
-    // Employee *LuongCaoNhat();
-    // Employee *LuongThapNhat();
-    // int DemTheoPhongBan(const string &);
-    // void ThongKeTheoPhongBan();
-    // void DanhSachTheoThamNien();
-
     MucLuong *get_MucLuong(Employee *e) const;
     long long get_LuongCoBan(Employee *e) const;
     long long TinhLuong(Employee *e) const;
@@ -155,10 +139,6 @@ QLNV::QLNV(/* args */)
     tuoiToiThieu = 18;
     tuoiToiDa = 60;
     bacToiDa = 5;
-    soNgayCongChuan = 26;
-    soGioToiDaPartTime = 80;
-    tienToMa = "NV";
-    maTiepTheo = 1;
     ngayHienTai = Date::DateHienTai();
     this->DongBoChamCong(ngayHienTai.get_month(), ngayHienTai.get_year());
 }
@@ -360,7 +340,6 @@ bool QLNV::CheckMucLuong(MucLuong *ml)
         throw string("Lương bậc " + to_string(bac) + " phải nhỏ hơn lương bậc " + to_string(bacSau) +
                      " (" + to_string(luongSau) + ")!");
     return true;
-    return true;
 }
 
 int QLNV::DemNVThamChieuPB(PhongBan *pb)
@@ -373,29 +352,13 @@ int QLNV::DemNVThamChieuCV(ChucVu *cv)
 {
     if (cv == nullptr)
         return 0;
-    int c = 0;
-    Node<Employee> *p = DB->get_ListEmployee()->get_header()->Next;
-    while (p != nullptr)
-    {
-        if (p->Data->get_ChucVu() == cv)
-            ++c;
-        p = p->Next;
-    }
-    return c;
+    return cv->get_ListNV()->get_size();
 }
 int QLNV::DemNVThamChieuVT(ViTriViecLam *vt)
 {
     if (vt == nullptr)
         return 0;
-    int c = 0;
-    Node<Employee> *p = DB->get_ListEmployee()->get_header()->Next;
-    while (p != nullptr)
-    {
-        if (p->Data->get_ViTri() == vt)
-            ++c;
-        p = p->Next;
-    }
-    return c;
+    return vt->get_ListNV()->get_size();
 }
 int QLNV::DemNVThamChieuML(const string &ma, int bac, const string &loai)
 {
@@ -403,8 +366,9 @@ int QLNV::DemNVThamChieuML(const string &ma, int bac, const string &loai)
     Node<Employee> *p = DB->get_ListEmployee()->get_header()->Next;
     while (p != nullptr)
     {
-        if (p->Data->get_ViTri() && p->Data->get_MaViTri() == ma && p->Data->get_BacViTri() == bac && p->Data->get_LoaiNV() == loai)
-            ++c;
+        Employee *e = p->Data;
+        if (e != nullptr && e->get_MaViTri() == ma && e->get_BacViTri() == bac && e->get_LoaiNV() == loai)
+            c++;
         p = p->Next;
     }
     return c;
@@ -651,165 +615,7 @@ List<Employee> *QLNV::TimTheoChucVu(const string &maCV)
     }
     return res;
 }
-/*
-double QLNV::TinhLuong(const string &ma) // mã nhân viên
-{
-    try
-    {
-        Employee *e = DB->FindEmployee(ma);
-        if (!e)
-            throw "Không tìm thấy nhân viên mã " + ma;
-        double lcb = this->lcb(e);
-        return lcb < 0 ? -1 : e->get_ThucLinh(lcb);
-    }
-    catch (const char *e)
-    {
-        throw;
-    }
-    catch (...)
-    {
-        throw;
-    }
-}
-double QLNV::TongQuyLuong()
-{
-    double tong = 0;
-    Node<Employee> *p = DB->get_ListEmployee()->get_header()->Next;
-    while (p != nullptr)
-    {
-        Employee *e = p->Data;
-        double lcb1 = lcb(e);
-        if (lcb1 >= 0)
-            tong += p->Data->get_ThucLinh(lcb1);
-        p = p->Next;
-    }
-    return tong;
-}
-double QLNV::TongQuyLuongPhongBan(const string &maPB)
-{
-    double tong = 0;
-    Node<Employee> *p = DB->get_ListEmployee()->get_header()->Next;
-    while (p != nullptr)
-    {
-        Employee *e = p->Data;
-        if (e && e->get_PhongBan() && e->get_MaPhongBan() == maPB)
-        {
-            double lcb1 = lcb(e);
-            if (lcb1 >= 0)
-                tong += e->get_ThucLinh(lcb1);
-        }
-        p = p->Next;
-    }
-    return tong;
-}
-Employee *QLNV::LuongCaoNhat()
-{
-    Employee *best = nullptr;
-    double max = -1;
-    Node<Employee> *p = DB->get_ListEmployee()->get_header()->Next;
-    while (p != nullptr)
-    {
-        Employee *e = p->Data;
-        if (e != nullptr)
-        {
-            double lcb1 = lcb(e);
-            if (lcb1 >= 0)
-            {
-                double l = e->get_ThucLinh(lcb1);
-                if (l > max)
-                {
-                    max = l;
-                    best = e;
-                }
-            }
-        }
-        p = p->Next;
-    }
-    return best;
-}
-Employee *QLNV::LuongThapNhat()
-{
-    Employee *lowest = nullptr;
-    double min = -1;
-    Node<Employee> *p = DB->get_ListEmployee()->get_header()->Next;
-    while (p != nullptr)
-    {
-        Employee *e = p->Data;
-        if (e != nullptr)
-        {
-            double lcb1 = lcb(e);
-            if (lcb1 >= 0)
-            {
-                double l = e->get_ThucLinh(lcb1);
-                if (lowest == nullptr || l < min)
-                {
-                    min = l;
-                    lowest = e;
-                }
-            }
-        }
-        p = p->Next;
-    }
-    return lowest;
-}
-void QLNV::ThongKeTheoPhongBan()
-{
-    cout << left
-         << setw(8) << "Ma PB"
-         << setw(25) << "Ten Phong Ban"
-         << setw(10) << "So NV"
-         << setw(20) << "Tong Quy Luong (VND)" << "\n";
-    cout << string(63, '-') << "\n";
-    Node<PhongBan> *pb = DB->get_ListPB()->get_header()->Next;
-    while (pb != nullptr)
-    {
-        if (pb->Data == nullptr)
-        {
-            pb = pb->Next;
-            continue;
-        }
-        string ma = pb->Data->get_MaPhongBan();
-        int soNV = DemNVThamChieuPB(ma);
-        double tong = TongQuyLuongPhongBan(ma);
-        cout << left
-             << setw(8) << ma
-             << setw(25) << pb->Data->get_TenPhongBan()
-             << setw(10) << soNV
-             << fixed << setprecision(0) << tong << "\n";
-        pb = pb->Next;
-    }
-}
-void QLNV::DanhSachTheoThamNien()
-{
-    SapXep(TieuChiSapXep::THAM_NIEN_GIAM);
-    cout << left
-         << setw(5) << "STT"
-         << setw(10) << "Ma NV"
-         << setw(22) << "Ho Ten"
-         << setw(14) << "Ngay Vao Lam"
-         << "Tham Nien" << "\n";
-    cout << string(65, '-') << "\n";
-    Node<Employee> *p = DB->get_ListEmployee()->get_header()->Next;
-    int stt = 1;
-    while (p != nullptr)
-    {
-        if (p->Data == nullptr)
-        {
-            p = p->Next;
-            continue;
-        }
-        Date ngayVao = p->Data->get_NgayLamViec();
-        Date tn = ngayHienTai - ngayVao;
-        cout << left
-             << setw(5) << stt++
-             << setw(10) << p->Data->get_mnv()
-             << setw(22) << p->Data->get_name()
-             << setw(14) << ngayVao
-             << tn.get_year() << " nam " << tn.get_month() << " thang\n";
-        p = p->Next;
-    }
-}
-*/
+
 MucLuong *QLNV::get_MucLuong(Employee *e) const
 {
     if (e == nullptr || e->get_ViTri() == nullptr)
@@ -870,12 +676,6 @@ void QLNV::SapXep(TieuChiSapXep t)
     case TieuChiSapXep::NGAYSINH_GIAM:
         l->sort(DateDecrease);
         break;
-    // case TieuChiSapXep::THAM_NIEN_GIAM:
-    //     l->sort(NgayLamIncrease);
-    //     break; // ngày vào sớm = thâm niên cao
-    // case TieuChiSapXep::THAM_NIEN_TANG:
-    //     l->sort(NgayLamDecrease);
-    //     break;
     case TieuChiSapXep::LUONGFT_TANG:
         current = this;
         loaiLoc = "FullTime";

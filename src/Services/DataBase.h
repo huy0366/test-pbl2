@@ -64,7 +64,6 @@ public:
     void Repair(MucLuong *);
     void Repair(Employee *);
     void Repair(ChamCong *);
-    void Repair_TruongPhong(PhongBan *, Employee *);
 
     // lấy list
     List<PhongBan> *get_ListPB();
@@ -117,7 +116,7 @@ DataBase::~DataBase()
     delete ListEmployee;
     delete HashEmployee; // [FIX] Bổ sung giải phóng HashEmployee
     delete ListCC;
-    delete HashCC;       // [FIX] Giải phóng HashCC
+    delete HashCC; // [FIX] Giải phóng HashCC
 }
 
 int DataBase::get_soFT() const { return soFT; }
@@ -440,11 +439,6 @@ void DataBase::Repair(Employee *e)
     e_old->set_sex(e->get_sex());
     e_old->set_NgaySinh(e->get_NgaySinh());
     e_old->set_NgayLamViec(e->get_NgayLamViec());
-    // e_old->get_PhongBan()->set_TruongPhong(nullptr);
-    // e_old->set_PhongBan(e->get_PhongBan());
-    // if (e->get_ChucVu()->get_MaChucVu() == "CV10")
-    //     e->get_PhongBan()->set_TruongPhong(e);
-    // e_old->set_ChucVu(e->get_ChucVu());
     PhongBan *pbOld = e_old->get_PhongBan();
     if (pbOld != nullptr && pbOld->get_TruongPhong() == e_old)
         pbOld->set_TruongPhong(nullptr);
@@ -487,18 +481,6 @@ void DataBase::Repair(ChamCong *cc)
     cc_old->set_SoGio(cc->get_SoGio());
     cc_old->set_GioOT(cc->get_GioOT()); // [FIX] Cập nhật thêm GioOT
     cc_old->set_GhiChu(cc->get_GhiChu());
-}
-
-void DataBase::Repair_TruongPhong(PhongBan *PB, Employee *E)
-{
-    if (E->get_LoaiNV() == "PT")
-    {
-        throw "Khong the lam truong phong";
-    }
-    else
-    {
-        PB->set_TruongPhong(E);
-    }
 }
 
 List<PhongBan> *DataBase::get_ListPB()

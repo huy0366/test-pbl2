@@ -583,16 +583,6 @@ void Draw_Screen_CC_FullTime(Vector2 mousePos, bool Clicked, QLNV *QL)
         }
     }
 
-    // Nút "Chốt công -> Bảng Lương"
-    // Rectangle btnChotCong = {1170, 285, 270, 42};
-    // DrawRectangleRounded(btnChotCong, 0.3f, 6, Color{40, 100, 220, 255});
-    // DrawTextEx(myFont, "Xuất ra file .txt", {btnChotCong.x + 16, btnChotCong.y + 8}, 22, 1, WHITE);
-    // if (Clicked && !blockBackground && CheckCollisionPointRec(mousePos, btnChotCong))
-    // {
-    //     XuatBangLuongThang(QL, curMonth, curYear);
-    //     HienThongBao("Đã xuất file Bảng Lương tháng " + to_string(curMonth) + "/" + to_string(curYear) + "!", false);
-    // }
-
     // ================= 4. 4 THẺ THỐNG KÊ KPI FULL-TIME =================
     int demTongNV = 0, demCoMat = 0, demNghiPhep = 0, demVang = 0;
     for (Node<Employee> *p = QL->get_DB()->get_ListEmployee()->get_header()->Next; p != nullptr; p = p->Next)
@@ -1376,16 +1366,6 @@ void Draw_Screen_CC_PartTime(Vector2 mousePos, bool Clicked, QLNV *QL)
             HienThongBao(ex, true);
         }
     }
-
-    // Nút "Chốt giờ -> Bảng Lương"
-    // Rectangle btnChotCong = {1170, 285, 270, 42};
-    // DrawRectangleRounded(btnChotCong, 0.3f, 6, Color{130, 60, 210, 255});
-    // DrawTextEx(myFont, "Chốt giờ vào Bảng Lương", {btnChotCong.x + 22, btnChotCong.y + 8}, 22, 1, WHITE);
-    // if (Clicked && !blockBackground && CheckCollisionPointRec(mousePos, btnChotCong))
-    // {
-    //     XuatBangLuongThang(QL, curMonth, curYear);
-    //     HienThongBao("Đã chốt giờ & xuất file Bảng Lương tháng " + to_string(curMonth) + "/" + to_string(curYear) + "!", false);
-    // }
 
     // ================= 4. 4 THẺ THỐNG KÊ KPI PART-TIME =================
     int demTongNV = 0, demCoMat = 0, demNghiPhep = 0, demVang = 0;

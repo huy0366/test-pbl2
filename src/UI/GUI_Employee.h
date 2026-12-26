@@ -481,15 +481,6 @@ void Draw_Screen_NhanVien(Vector2 mousePos, bool Clicked, QLNV *QL)
         {
             isOpenTable = true;
         }
-        // if (clickThem || (clickSua && !selectedMNV.empty()))
-        // {
-        //     isOpenTable = true;
-        // }
-        // else if (selectedMNV.empty() && clickSua)
-        // {
-        //     clickSua = false;
-        //     HienThongBao("Vui lòng chọn 1 nhân viên trong danh sách để xem chi tiết!", true);
-        // }
     }
 
     if (isOpenTable)
@@ -853,45 +844,6 @@ void Draw_Screen_NhanVien(Vector2 mousePos, bool Clicked, QLNV *QL)
                     ChucVu *cv = (*QL->get_DB()->get_ListCV())[selCV]->Data;
                     PhongBan *pb = (*QL->get_DB()->get_ListPB())[selPB]->Data;
                     ViTriViecLam *vt = (*QL->get_DB()->get_ListVTVL())[selVT]->Data;
-
-                    // Employee *oldEmp = QL->TimTheoMa(mnv);
-                    // int oldThuong = (oldEmp != nullptr) ? oldEmp->get_Thuong() : 0;
-                    // int oldSNC = 0;
-                    // if (oldEmp != nullptr)
-                    // {
-                    //     FullTime *oldFT = dynamic_cast<FullTime *>(oldEmp);
-                    //     if (oldFT != nullptr)
-                    //         oldSNC = oldFT->get_SoNgayCong();
-                    // }
-
-                    // if (selLoai == 0)
-                    //     nv = new FullTime(mnv, ten, ngaySinh, gioiTinh, cv, vt, pb, ngayVaoLam, 1, oldThuong, oldSNC);
-                    // else
-                    // {
-                    //     int oldTime = 80;
-                    //     if (oldEmp != nullptr)
-                    //     {
-                    //         PartTime *oldPT = dynamic_cast<PartTime *>(oldEmp);
-                    //         if (oldPT != nullptr)
-                    //             oldTime = oldPT->get_TimeWork();
-                    //     }
-                    //     nv = new PartTime(mnv, ten, ngaySinh, gioiTinh, cv, vt, pb, ngayVaoLam, 1, oldThuong, oldTime);
-                    // }
-
-                    // if (clickThem)
-                    // {
-                    //     QL->ThemEmployee(nv);
-                    //     HienThongBao("Thêm nhân viên mới thành công!", false); // false = Màu xanh
-                    // }
-                    // else
-                    // {
-                    //     QL->SuaEmployee(nv);
-                    //     delete nv;
-                    //     nv = nullptr;
-                    //     HienThongBao("Cập nhật thông tin thành công!", false); // false = Màu xanh
-                    // }
-
-                    // dongBang = true;
                     Employee *oldEmp = QL->TimTheoMa(mnv);
                     if (clickSua && oldEmp == nullptr)
                         throw string("Không tìm thấy nhân viên cần sửa!");

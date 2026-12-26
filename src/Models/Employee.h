@@ -186,38 +186,8 @@ int Employee::tinhBac(const Date &d)
         return 2;
     return 1;
 }
-// bool Employee::checkEmpID(Entity *entity, const string &id)
-
-// {
-//     Employee *emp = dynamic_cast<Employee *>(entity);
-//     return (emp != nullptr) && (emp->get_mnv() == id);
-// }
 
 bool FindID(Employee *e, const string &s)
 {
     return e != nullptr && e->get_mnv() == s;
 }
-
-// bool FindName(Entity *e, const string &s)
-// {
-//     Employee *emp = static_cast<Employee *>(e);
-//     if (e == NULL)
-//     {
-//         return false;
-//     }
-//     return emp->get_name() == s;
-// }
-
-// bool FindDate(Entity *e, const Date &s)
-// {
-//     Employee *emp = static_cast<Employee *>(e);
-//     if (e == NULL)
-//     {
-//         return false;
-//     }
-//     return emp->get_NgaySinh() == s;
-// }
-// // Các tiêu chí so sánh
-// bool FindID(Entity *, const string &);
-// bool FindName(Entity *, const string &);
-// bool FindDate(Entity *, const Date &);

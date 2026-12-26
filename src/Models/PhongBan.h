@@ -30,10 +30,7 @@ public:
     List<Employee> *get_ListNV();
     bool ThemNV(Employee *);
     bool XoaNV(Employee *);
-    // bool SuaNV(Employee *);
     int get_sizeNV();
-    // Hàm so sánh kiểm tra Tên Chi Nhánh
-    // static bool checkPhongBanName(Entity *entity, const string &name);
 };
 PhongBan::PhongBan() : L(new List<Employee>()) {}
 PhongBan::PhongBan(const string &ma, const string &name, const Date &d)
@@ -98,9 +95,3 @@ int PhongBan::get_sizeNV()
 {
     return this->L->get_size();
 }
-// Hàm so sánh kiểm tra Tên Chi Nhánh
-// bool PhongBan::checkPhongBanName(Entity *entity, const string &name)
-// {
-//     PhongBan *b = dynamic_cast<PhongBan *>(entity);
-//     return (b != nullptr) && (b->get_MaPhongBan() == name);
-// }

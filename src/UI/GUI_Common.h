@@ -776,19 +776,6 @@ inline void XuLyCombo(Rectangle combo, bool &isOpen, int &selected, int count,
     }
 }
 
-inline void VeCombo(Rectangle combo, int selected, string items[], int count)
-{
-    DrawRectangleRounded(combo, 0.2f, 10, WHITE);
-    if (selected >= 0 && selected < count)
-    {
-        DrawTextEx(myFont, items[selected].c_str(), {combo.x + 5, combo.y + 5}, 18, 1, DARKGRAY);
-    }
-    Vector2 p1 = {combo.x + combo.width - 15, combo.y + 12};
-    Vector2 p2 = {combo.x + combo.width - 5, combo.y + 12};
-    Vector2 p3 = {combo.x + combo.width - 10, combo.y + 20};
-    DrawTriangle(p1, p3, p2, DARKGRAY);
-}
-
 inline void VeDanhSachCombo(Rectangle combo, bool isOpen, string items[], int count, Vector2 mousePos, int wordsize)
 {
     Vector2 p1 = {combo.x + combo.width - 15, combo.y + 12};

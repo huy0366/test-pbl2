@@ -37,11 +37,6 @@ void PartTime::set_TimeWork(const double &time)
 {
     this->Time_Work = time;
 }
-// double PartTime::get_ThucLinh(DataBase *bl)
-// {
-//     MucLuong *ml = bl->FindML(this->get_ViTri()->get_MaVTVL(), this->get_BacViTri(), "PartTime");
-//     return (this->Time_Work * ml->get_Luong()) + this->get_ChucVu()->get_PhuCap();
-// }
 
 string PartTime::get_LoaiNV()
 {

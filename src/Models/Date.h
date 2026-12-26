@@ -48,22 +48,6 @@ Date::Date(const int &day, const int &month, const int &year)
 Date::Date(const string &s)
 {
     this->day = this->month = this->year = 0;
-    // string temp;
-    // for (int i = 0; i < s.size(); i++)
-    // {
-    //     if (s[i] != '/')
-    //         temp += s[i];
-    //     else
-    //     {
-    //         if (this->day == 0)
-    //             this->day = stoi(temp);
-    //         else if (this->month == 0)
-    //             this->month = stoi(temp);
-
-    //         temp = "";
-    //     }
-    // }
-    // this->year = stoi(temp);
     sscanf(s.c_str(), "%d/%d/%d", &day, &month, &year);
 }
 Date Date::DateHienTai()

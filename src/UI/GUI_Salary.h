@@ -1922,29 +1922,6 @@ void Draw_Screen_BL_FullTime(Vector2 mousePos, bool Clicked, QLNV *QL)
                 }
             }
             rowY += rowSpacing + 10;
-            /*
-                        // 6. Box Tổng thu nhập (Hộp xanh nhạt bo góc với icon máy tính)
-                        Rectangle boxTongThuNhap = {leftX, rowY, modal.width - 76, 58};
-                        DrawRectangleRounded(boxTongThuNhap, 0.25f, 8, Color{242, 246, 255, 255});
-                        DrawRectangleRoundedLinesEx(boxTongThuNhap, 0.25f, 8, 1.2f, Color{220, 230, 252, 255});
-
-                        // Vẽ icon máy tính nhỏ
-                        Rectangle iconCalc = {leftX + 16, rowY + 16, 22, 26};
-                        DrawRectangleRounded(iconCalc, 0.2f, 4, Color{50, 90, 220, 255});
-                        DrawRectangle(iconCalc.x + 3, iconCalc.y + 4, 16, 4, WHITE);
-                        DrawCircle(iconCalc.x + 6, iconCalc.y + 13, 1.5f, WHITE);
-                        DrawCircle(iconCalc.x + 11, iconCalc.y + 13, 1.5f, WHITE);
-                        DrawCircle(iconCalc.x + 16, iconCalc.y + 13, 1.5f, WHITE);
-                        DrawCircle(iconCalc.x + 6, iconCalc.y + 20, 1.5f, WHITE);
-                        DrawCircle(iconCalc.x + 11, iconCalc.y + 20, 1.5f, WHITE);
-                        DrawCircle(iconCalc.x + 16, iconCalc.y + 20, 1.5f, WHITE);
-
-                        DrawTextEx(myFont, "Tổng thu nhập", {leftX + 50, rowY + 16}, 24, 1, Color{40, 75, 215, 255});
-                        string sTong = FormatSoTien((long long)thuclinh) + " đ";
-                        float wTong = MeasureTextEx(myFont, sTong.c_str(), 26, 1).x;
-                        DrawTextEx(myFont, sTong.c_str(), {rightX - wTong - 16, rowY + 15}, 26, 1, Color{30, 60, 200, 255});
-                        rowY += 72;
-            */
             // 8. Box Thực lĩnh (Hộp tím nhạt bo góc với icon checkmark tím)
             Rectangle boxThucLinh = {leftX, rowY, modal.width - 76, 62};
             DrawRectangleRounded(boxThucLinh, 0.25f, 8, Color{246, 242, 255, 255});
@@ -2545,31 +2522,6 @@ void Draw_Screen_BL_PartTime(Vector2 mousePos, bool Clicked, QLNV *QL)
                 }
             }
             rowY += rowSpacing + 10;
-            /*
-                        // 6. Box Tổng thu nhập (Hộp xanh nhạt bo góc với icon máy tính)
-                        Rectangle boxTongThuNhap = {leftX, rowY, modal.width - 76, 58};
-                        DrawRectangleRounded(boxTongThuNhap, 0.25f, 8, Color{242, 246, 255, 255});
-                        DrawRectangleRoundedLinesEx(boxTongThuNhap, 0.25f, 8, 1.2f, Color{220, 230, 252, 255});
-
-                        // Vẽ icon máy tính nhỏ
-                        Rectangle iconCalc = {leftX + 16, rowY + 16, 22, 26};
-                        DrawRectangleRounded(iconCalc, 0.2f, 4, Color{50, 90, 220, 255});
-                        DrawRectangle(iconCalc.x + 3, iconCalc.y + 4, 16, 4, WHITE);
-                        DrawCircle(iconCalc.x + 6, iconCalc.y + 13, 1.5f, WHITE);
-                        DrawCircle(iconCalc.x + 11, iconCalc.y + 13, 1.5f, WHITE);
-                        DrawCircle(iconCalc.x + 16, iconCalc.y + 13, 1.5f, WHITE);
-                        DrawCircle(iconCalc.x + 6, iconCalc.y + 20, 1.5f, WHITE);
-                        DrawCircle(iconCalc.x + 11, iconCalc.y + 20, 1.5f, WHITE);
-                        DrawCircle(iconCalc.x + 16, iconCalc.y + 20, 1.5f, WHITE);
-
-                        DrawTextEx(myFont, "Tổng thu nhập", {leftX + 50, rowY + 16}, 24, 1, Color{40, 75, 215, 255});
-                        string sTong = FormatSoTien((long long)thuclinh) + " đ";
-                        float wTong = MeasureTextEx(myFont, sTong.c_str(), 26, 1).x;
-                        DrawTextEx(myFont, sTong.c_str(), {rightX - wTong - 16, rowY + 15}, 26, 1, Color{30, 60, 200, 255});
-                        rowY += 72;
-
-                        // 7. Khấu trừ (Icon tròn đỏ có dấu trừ)
-            */
             // 8. Box Thực lĩnh (Hộp tím nhạt bo góc với icon checkmark tím)
             Rectangle boxThucLinh = {leftX, rowY, modal.width - 76, 62};
             DrawRectangleRounded(boxThucLinh, 0.25f, 8, Color{246, 242, 255, 255});
@@ -2702,19 +2654,6 @@ void Draw_Screen_Salary(QLNV *QL)
         // Nút "Chốt / Xuất Bảng Lương" hoặc Badge "Đã chốt"
         Rectangle btnXuatBL = {1600, 180, 175, 45};
         bool hoverXuat = !g_isModalActive && CheckCollisionPointRec(mousePos, btnXuatBL);
-        // if (daChotLuong)
-        // {
-        //     DrawRectangleRounded(btnXuatBL, 0.3f, 6, hoverXuat ? Color{220, 248, 230, 255} : Color{235, 252, 240, 255});
-        //     DrawRectangleRoundedLinesEx(btnXuatBL, 0.3f, 6, 1.5f, Color{40, 170, 80, 255});
-        //     DrawTextEx(myFont, "Đã chốt (Lưu lại)", {btnXuatBL.x + 10, btnXuatBL.y + 11}, 19, 1, Color{20, 140, 60, 255});
-        //     if (hoverXuat && Clicked)
-        //     {
-        //         XuatBangLuongThang(QL, salaryMonth, salaryYear);
-        //         HienThongBao("Đã cập nhật file Bảng Lương tháng " + to_string(salaryMonth) + "/" + to_string(salaryYear) + "!", false);
-        //     }
-        // }
-        // else
-        // {
         DrawRectangleRounded(btnXuatBL, 0.3f, 6, hoverXuat ? Color{70, 120, 245, 255} : Color{55, 100, 235, 255});
         DrawTextEx(myFont, "Xuất ra file .txt", {btnXuatBL.x + 12, btnXuatBL.y + 10}, 20, 1, WHITE);
         if (hoverXuat && Clicked)
